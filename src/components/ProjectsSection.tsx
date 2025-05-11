@@ -113,6 +113,7 @@ const ProjectsSection = () => {
                 key={index} 
                 className={`w-2 h-2 rounded-full transition-all ${activeIndex === index ? 'w-6 bg-genz-teal' : 'bg-white/30'}`}
                 aria-label={`Go to slide ${index + 1}`}
+                onClick={() => setActiveIndex(index)}
               />
             ))}
           </div>
