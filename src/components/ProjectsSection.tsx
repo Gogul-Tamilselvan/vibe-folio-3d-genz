@@ -1,0 +1,75 @@
+
+import ProjectCard from './ProjectCard';
+
+const ProjectsSection = () => {
+  const projects = [
+    {
+      title: "E-Commerce Platform",
+      description: "A fully responsive e-commerce platform with cart functionality, user authentication, and payment processing.",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&h=500&q=80",
+      tags: ["React", "TypeScript", "Stripe", "Tailwind"],
+      link: "#"
+    },
+    {
+      title: "3D Product Configurator",
+      description: "An interactive 3D product configurator that allows users to customize products in real-time.",
+      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&h=500&q=80",
+      tags: ["Three.js", "React", "WebGL", "GSAP"],
+      link: "#"
+    },
+    {
+      title: "Portfolio for Photographer",
+      description: "A minimalist portfolio website for a professional photographer with gallery and booking features.",
+      image: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=800&h=500&q=80",
+      tags: ["Next.js", "Animation", "CMS", "Framer Motion"],
+      link: "#"
+    },
+    {
+      title: "Music Streaming App",
+      description: "A modern music streaming application with playlist creation, song recommendations, and social features.",
+      image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&h=500&q=80",
+      tags: ["React", "Node.js", "MongoDB", "Web Audio API"],
+      link: "#"
+    },
+    {
+      title: "Dashboard UI",
+      description: "A comprehensive admin dashboard with analytics, user management, and customizable widgets.",
+      image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&h=500&q=80",
+      tags: ["Vue", "TypeScript", "D3.js", "Firebase"],
+      link: "#"
+    },
+    {
+      title: "Travel Blog Platform",
+      description: "A blog platform focused on travel content with location tagging and interactive maps.",
+      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&h=500&q=80",
+      tags: ["React", "GraphQL", "Mapbox", "Contentful"],
+      link: "#"
+    }
+  ];
+
+  return (
+    <section id="projects" className="py-20 md:py-32 relative">
+      <div className="container mx-auto px-4">
+        <div className="mb-16 text-center">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4">My <span className="text-gradient">Projects</span></h2>
+          <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+            Explore my recent work across web design and development,
+            showcasing my skills and creative approach.
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {projects.map((project, index) => (
+            <ProjectCard key={index} {...project} />
+          ))}
+        </div>
+      </div>
+      
+      {/* Background Elements */}
+      <div className="absolute top-1/4 -right-20 w-72 h-72 bg-genz-blue/20 rounded-full blur-3xl opacity-30"></div>
+      <div className="absolute bottom-1/4 -left-20 w-72 h-72 bg-genz-orange/20 rounded-full blur-3xl opacity-30"></div>
+    </section>
+  );
+};
+
+export default ProjectsSection;
