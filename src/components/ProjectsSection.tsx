@@ -1,4 +1,3 @@
-
 import MovieProjectCard from './MovieProjectCard';
 
 const ProjectsSection = () => {
@@ -62,38 +61,34 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="py-20 md:py-32 relative">
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#051a20] via-[#062730] to-[#051a20] opacity-80"></div>
-      
-      {/* Movie reel decoration */}
-      <div className="absolute right-10 top-40 opacity-10 animate-rotate-slow">
+
+      {/* Decoration */}
+      <div className="absolute right-10 top-40 opacity-10 animate-spin-slow">
         <div className="w-40 h-40 rounded-full border-8 border-dashed border-white"></div>
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-10 h-10 rounded-full bg-white"></div>
         </div>
       </div>
-      
+
       <div className="container mx-auto px-4">
         <div className="mb-16 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">My <span className="text-gradient">Projects</span></h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4">
+            My <span className="text-gradient">Projects</span>
+          </h2>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto">
             Explore my recent work across web design and development,
             showcasing my skills and creative approach.
           </p>
         </div>
-        
-        {/* Projects Grid */}
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
-            <div key={index} className={`${index === 0 ? 'lg:col-span-2 lg:row-span-2' : ''} group`}>
-              <MovieProjectCard 
-                {...project} 
-                isFeatured={index === 0}
-              />
-            </div>
+            <MovieProjectCard key={index} {...project} />
           ))}
         </div>
       </div>
-      
-      {/* Background Elements */}
+
+      {/* Background Blobs */}
       <div className="absolute top-1/4 -right-20 w-72 h-72 bg-genz-cyan/20 rounded-full blur-3xl opacity-30"></div>
       <div className="absolute bottom-1/4 -left-20 w-72 h-72 bg-genz-teal/20 rounded-full blur-3xl opacity-30"></div>
     </section>

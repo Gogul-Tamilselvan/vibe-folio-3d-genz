@@ -61,14 +61,13 @@ const HeroSection = () => {
           ref={containerRef}
           className="max-w-3xl mx-auto transition-all duration-200 ease-out"
         >
-          <h4 className="text-genz-orange font-medium mb-4 animate-fade-in">WEB DESIGNER & DEVELOPER</h4>
+          <h4 className="text-orange-600 font-medium mb-4 animate-fade-in">WEB DESIGNER & DEVELOPER</h4>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-fade-in" style={{ animationDelay: '200ms' }}>
-            Creating <span className="text-gradient">Digital Experiences</span> That Stand Out
+          Building <span className="text-gradient">Digital Journeys</span> That Demand Attention
           </h1>
           
           <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl animate-fade-in" style={{ animationDelay: '400ms' }}>
-            I blend creative design with cutting-edge development to build immersive 
-            web experiences that connect, engage, and inspire.
+          Merging design and development to craft digital experiences that don’t just perform — they leave a mark..
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{ animationDelay: '600ms' }}>
