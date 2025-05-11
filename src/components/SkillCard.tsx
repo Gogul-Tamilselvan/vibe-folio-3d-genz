@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { Figma, Photoshop, Illustrator, Wordpress, Youtube } from 'lucide-react';
+import { Figma, Image, PenTool, Globe, Youtube } from 'lucide-react';
 
 interface SkillCardProps {
   name: string;
@@ -18,11 +18,11 @@ const SkillCard = ({ name, icon, iconType, level = 80, color = "#b565ff" }: Skil
       case 'figma':
         return <Figma size={40} className="text-[#b565ff]" />;
       case 'photoshop':
-        return <Photoshop size={40} className="text-[#b565ff]" />;
+        return <Image size={40} className="text-[#b565ff]" />;
       case 'illustrator':
-        return <Illustrator size={40} className="text-[#b565ff]" />;
+        return <PenTool size={40} className="text-[#b565ff]" />;
       case 'wordpress':
-        return <Wordpress size={40} className="text-[#b565ff]" />;
+        return <Globe size={40} className="text-[#b565ff]" />;
       case 'youtube':
         return <Youtube size={40} className="text-[#b565ff]" />;
       default:
