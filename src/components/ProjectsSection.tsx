@@ -88,7 +88,7 @@ const ProjectsSection = () => {
         <div className="mb-16 px-4">
           <Carousel 
             className="w-full max-w-5xl mx-auto"
-            onSelect={(index) => setActiveIndex(index)}
+            onSelect={setActiveIndex}
           >
             <CarouselContent>
               {projects.map((project, index) => (
