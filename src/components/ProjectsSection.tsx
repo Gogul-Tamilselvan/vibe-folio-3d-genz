@@ -1,5 +1,4 @@
 
-import { useState } from 'react';
 import MovieProjectCard from './MovieProjectCard';
 
 const ProjectsSection = () => {
@@ -81,20 +80,15 @@ const ProjectsSection = () => {
           </p>
         </div>
         
-        {/* Featured Project */}
-        <div className="mb-16">
-          <div className="bg-black/30 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-xl">
-            <MovieProjectCard 
-              {...projects[0]} 
-              isFeatured={true}
-            />
-          </div>
-        </div>
-        
-        {/* All Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {projects.slice(1).map((project, index) => (
-            <MovieProjectCard key={index} {...project} />
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project, index) => (
+            <div key={index} className={`${index === 0 ? 'lg:col-span-2 lg:row-span-2' : ''} group`}>
+              <MovieProjectCard 
+                {...project} 
+                isFeatured={index === 0}
+              />
+            </div>
           ))}
         </div>
       </div>

@@ -59,7 +59,22 @@ const SkillCard = ({ name, icon, iconType, level = 80, color = "#b565ff" }: Skil
         )}
       </div>
       
-      <h3 className="font-medium text-center text-xl mb-1">{name}</h3>
+      <h3 className="font-medium text-center text-xl mb-3">{name}</h3>
+      
+      {/* Progress bar */}
+      <div className="w-full bg-gray-700/30 rounded-full h-2.5 mb-1">
+        <div 
+          className="h-2.5 rounded-full transition-all duration-700 ease-in-out"
+          style={{ 
+            width: `${level}%`, 
+            backgroundColor: color,
+            boxShadow: isHovered ? `0 0 8px ${color}` : 'none'
+          }} 
+        />
+      </div>
+      
+      {/* Percentage display */}
+      <p className="text-sm text-gray-400 self-end">{level}%</p>
     </div>
   );
 };
