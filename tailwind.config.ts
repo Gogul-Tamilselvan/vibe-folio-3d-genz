@@ -68,10 +68,10 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				genz: {
-					purple: '#9b87f5',
+					teal: '#20c997',
 					orange: '#F97316',
-					magenta: '#D946EF',
-					blue: '#0EA5E9',
+					cyan: '#0ea5e9',
+					green: '#10b981',
 				},
 			},
 			borderRadius: {
@@ -117,6 +117,21 @@ export default {
 					'0%': { transform: 'translate(-50%, -50%) scale(1)' },
 					'50%': { transform: 'translate(-50%, -50%) scale(1.2)' },
 					'100%': { transform: 'translate(-50%, -50%) scale(1)' }
+				},
+				'spin-3d': {
+					'0%': { transform: 'rotateY(0deg)' },
+					'100%': { transform: 'rotateY(360deg)' }
+				},
+				'bounce-slow': {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'50%': { transform: 'translateY(-15px)' }
+				},
+				'glitch': {
+					'0%, 100%': { transform: 'translate(0)' },
+					'20%': { transform: 'translate(-5px, 5px)' },
+					'40%': { transform: 'translate(-5px, -5px)' },
+					'60%': { transform: 'translate(5px, 5px)' },
+					'80%': { transform: 'translate(5px, -5px)' }
 				}
 			},
 			animation: {
@@ -126,7 +141,10 @@ export default {
 				'rotate-slow': 'rotate-slow 12s linear infinite',
 				'scale-pulse': 'scale-pulse 3s ease-in-out infinite',
 				'gradient-slide': 'gradient-slide 3s ease infinite',
-				'cursor-blob': 'cursor-blob 3s infinite'
+				'cursor-blob': 'cursor-blob 3s infinite',
+				'spin-3d': 'spin-3d 8s linear infinite',
+				'bounce-slow': 'bounce-slow 4s ease-in-out infinite',
+				'glitch': 'glitch 0.8s ease-in-out infinite'
 			}
 		}
 	},

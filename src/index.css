@@ -7,33 +7,33 @@
 
 @layer base {
   :root {
-    --background: 260 25% 11%;
+    --background: 184 60% 5%;
     --foreground: 0 0% 98%;
 
-    --card: 240 10% 3.9%;
+    --card: 184 50% 7%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 240 10% 3.9%;
+    --popover: 184 50% 7%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 260 82% 75%;
+    --primary: 172 66% 50%;
     --primary-foreground: 0 0% 98%;
 
     --secondary: 20 90% 50%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 210 40% 15%;
+    --muted-foreground: 210 40% 70%;
 
-    --accent: 310 98% 60%;
+    --accent: 196 80% 50%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 260 60% 60%;
+    --border: 184 50% 15%;
+    --input: 184 50% 15%;
+    --ring: 172 66% 50%;
 
     --radius: 0.75rem;
 
@@ -57,7 +57,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
 
-    --primary: 260 60% 55%;
+    --primary: 172 66% 50%;
     --primary-foreground: 0 0% 98%;
 
     --secondary: 240 5.9% 10%;
@@ -66,7 +66,7 @@
     --muted: 240 4.8% 95.9%;
     --muted-foreground: 240 3.8% 46.1%;
 
-    --accent: 310 98% 60%;
+    --accent: 196 80% 50%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84.2% 60.2%;
@@ -74,7 +74,7 @@
 
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
-    --ring: 260 60% 55%;
+    --ring: 172 66% 50%;
 
     --radius: 0.75rem;
   }
@@ -96,11 +96,11 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-genz-purple to-genz-magenta inline-block text-transparent bg-clip-text;
+    @apply bg-gradient-to-r from-genz-teal to-genz-cyan inline-block text-transparent bg-clip-text;
   }
   
   .text-gradient-orange {
-    @apply bg-gradient-to-r from-genz-orange to-genz-magenta inline-block text-transparent bg-clip-text;
+    @apply bg-gradient-to-r from-genz-orange to-genz-cyan inline-block text-transparent bg-clip-text;
   }
 
   .bg-glass {
@@ -113,5 +113,26 @@
   
   .genz-border {
     @apply border border-white/20;
+  }
+  
+  .movie-card {
+    @apply relative overflow-hidden rounded-xl backdrop-blur-sm bg-black/40 border border-white/10;
+  }
+  
+  .skill-card {
+    @apply px-4 py-3 rounded-lg backdrop-blur-md bg-white/10 border border-white/20 transition-all hover:scale-105 hover:bg-white/20;
+  }
+  
+  .movie-gradient {
+    @apply bg-gradient-to-t from-black/80 via-black/50 to-transparent;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-lg bg-white/10 border border-white/20 shadow-lg;
+  }
+  
+  .neo-glow {
+    box-shadow: 0 0 15px rgba(32, 201, 151, 0.5);
+    @apply animate-pulse;
   }
 }

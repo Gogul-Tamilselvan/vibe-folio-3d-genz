@@ -13,7 +13,7 @@ const Index = () => {
   const isMobile = useIsMobile();
 
   return (
-    <div className="min-h-screen bg-[#0f0a1e] text-white overflow-hidden">
+    <div className="min-h-screen bg-[#051a20] text-white overflow-hidden">
       {/* Custom cursor effect - only on desktop */}
       {!isMobile && <CursorEffect />}
       
