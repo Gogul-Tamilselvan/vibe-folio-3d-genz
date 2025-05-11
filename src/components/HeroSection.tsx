@@ -56,7 +56,7 @@ const HeroSection = () => {
         <div className="w-8 h-8 rounded-full bg-genz-cyan/30 backdrop-blur-sm border border-genz-cyan/30 absolute top-8 left-8 animate-float" style={{ animationDelay: '1s' }}></div>
       </div>
       
-      <div className="container mx-auto px-4 z-10 py-20">
+      <div className="container mx-auto px-4 z-10 py-10">
         <div 
           ref={containerRef}
           className="max-w-3xl mx-auto transition-all duration-200 ease-out"
