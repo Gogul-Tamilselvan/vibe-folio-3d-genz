@@ -1,6 +1,5 @@
 
 import { useEffect, useRef } from 'react';
-import HeroCanvas from './three/HeroCanvas';
 import { ArrowRight } from 'lucide-react';
 
 const HeroSection = () => {
@@ -34,7 +33,7 @@ const HeroSection = () => {
 
   return (
     <section id="hero" className="min-h-screen relative flex items-center justify-center overflow-hidden pt-20">
-      <HeroCanvas />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0f0a1e] via-[#1a123a] to-[#0f0a1e]"></div>
       
       <div className="container mx-auto px-4 z-10 py-20">
         <div 
