@@ -1,10 +1,12 @@
 
+import * as THREE from 'three';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Sphere, MeshDistortMaterial } from '@react-three/drei';
 import { Suspense, useRef } from 'react';
+import '../../../src/types/three-types.d';
 
 const HeroCanvas = () => {
-  const groupRef = useRef(null);
+  const groupRef = useRef<THREE.Group>(null);
 
   return (
     <Canvas className="absolute inset-0 -z-10">
