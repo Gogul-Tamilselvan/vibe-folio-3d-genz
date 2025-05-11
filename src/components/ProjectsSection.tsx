@@ -1,11 +1,8 @@
 
 import { useState } from 'react';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import MovieProjectCard from './MovieProjectCard';
 
 const ProjectsSection = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  
   const projects = [
     {
       title: "E-Commerce Platform",
@@ -85,47 +82,18 @@ const ProjectsSection = () => {
         </div>
         
         {/* Featured Project */}
-        <div className="mb-16 px-4">
-          <Carousel 
-            className="w-full max-w-5xl mx-auto"
-            onSelect={(index) => {
-              if (typeof index === 'number') {
-                setActiveIndex(index);
-              }
-            }}
-          >
-            <CarouselContent>
-              {projects.map((project, index) => (
-                <CarouselItem key={index} className="md:basis-4/5 lg:basis-3/4">
-                  <div className="p-1">
-                    <MovieProjectCard 
-                      {...project} 
-                      isFeatured={true}
-                    />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="left-2 bg-black/40 hover:bg-black/60 border-genz-teal/50" />
-            <CarouselNext className="right-2 bg-black/40 hover:bg-black/60 border-genz-teal/50" />
-          </Carousel>
-          
-          {/* Pagination indicator */}
-          <div className="flex justify-center mt-6 gap-2">
-            {projects.map((_, index) => (
-              <button 
-                key={index} 
-                className={`w-2 h-2 rounded-full transition-all ${activeIndex === index ? 'w-6 bg-genz-teal' : 'bg-white/30'}`}
-                aria-label={`Go to slide ${index + 1}`}
-                onClick={() => setActiveIndex(index)}
-              />
-            ))}
+        <div className="mb-16">
+          <div className="bg-black/30 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-xl">
+            <MovieProjectCard 
+              {...projects[0]} 
+              isFeatured={true}
+            />
           </div>
         </div>
         
         {/* All Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {projects.map((project, index) => (
+          {projects.slice(1).map((project, index) => (
             <MovieProjectCard key={index} {...project} />
           ))}
         </div>
