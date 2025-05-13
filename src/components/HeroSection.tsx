@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Canvas } from '@react-three/fiber';
@@ -40,65 +39,25 @@ const HeroSection = () => {
     <section id="hero" className="min-h-[90vh] relative flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#051a20] via-[#092e34] to-[#051a20]"></div>
       
-      {/* 3D Canvas Background */}
+      {/* Replace 3D Canvas with simple animated background elements */}
       <div className="absolute inset-0 -z-5">
-        {isMounted && (
-          <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
-            <ambientLight intensity={0.5} />
-            <directionalLight position={[10, 10, 5]} intensity={0.3} />
-            <Sphere visible args={[1, 100, 200]} scale={2.5} position={[2.5, 0, 0]}>
-              <MeshDistortMaterial
-                color="#00e5ff"
-                attach="material"
-                distort={0.3}
-                speed={2}
-                roughness={0.4}
-                metalness={0.8}
-                opacity={0.15}
-                transparent={true}
-              />
-            </Sphere>
-            <Sphere visible args={[1, 100, 200]} scale={1.5} position={[-2.5, -1, -2]}>
-              <MeshDistortMaterial
-                color="#20c997"
-                attach="material"
-                distort={0.4}
-                speed={1.5}
-                roughness={0.2}
-                metalness={0.8}
-                opacity={0.15}
-                transparent={true}
-              />
-            </Sphere>
-            <OrbitControls enableZoom={false} enablePan={false} enableRotate={false} />
-          </Canvas>
-        )}
+        {/* Simple animated background elements instead of 3D */}
+        <div className="absolute right-[20%] top-[30%] w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <div className="absolute left-[20%] bottom-[20%] w-72 h-72 rounded-full bg-teal-500/10 blur-3xl"></div>
       </div>
       
       {/* Animated background elements */}
       <div className="absolute top-1/4 -right-20 w-64 h-64 rounded-full blur-3xl opacity-20 bg-genz-teal animate-float"></div>
       <div className="absolute bottom-1/4 -left-20 w-72 h-72 rounded-full blur-3xl opacity-20 bg-genz-cyan animate-bounce-slow"></div>
       
-      {/* 3D Cube */}
-      <div className="absolute -left-10 top-1/3 opacity-40 animate-spin-3d" style={{ transformStyle: 'preserve-3d', perspective: '800px' }}>
-        <div className="w-16 h-16 absolute bg-genz-teal/30 backdrop-blur-sm border border-genz-teal/50" style={{ transform: 'translateZ(8px)' }}></div>
-        <div className="w-16 h-16 absolute bg-genz-teal/30 backdrop-blur-sm border border-genz-teal/50" style={{ transform: 'rotateY(90deg) translateZ(8px)' }}></div>
-        <div className="w-16 h-16 absolute bg-genz-teal/30 backdrop-blur-sm border border-genz-teal/50" style={{ transform: 'rotateY(180deg) translateZ(8px)' }}></div>
-        <div className="w-16 h-16 absolute bg-genz-teal/30 backdrop-blur-sm border border-genz-teal/50" style={{ transform: 'rotateY(-90deg) translateZ(8px)' }}></div>
-        <div className="w-16 h-16 absolute bg-genz-teal/30 backdrop-blur-sm border border-genz-teal/50" style={{ transform: 'rotateX(90deg) translateZ(8px)' }}></div>
-        <div className="w-16 h-16 absolute bg-genz-teal/30 backdrop-blur-sm border border-genz-teal/50" style={{ transform: 'rotateX(-90deg) translateZ(8px)' }}></div>
+      {/* 3D Cube - simplified to CSS */}
+      <div className="absolute -left-10 top-1/3 opacity-40 animate-spin-slow" style={{ transformStyle: 'preserve-3d', perspective: '800px' }}>
+        <div className="w-16 h-16 absolute bg-genz-teal/30 backdrop-blur-sm border border-genz-teal/50"></div>
       </div>
       
-      {/* Floating 3D Objects */}
-      <div className="absolute right-10 bottom-20 animate-float" style={{ animationDelay: '0.5s', transformStyle: 'preserve-3d' }}>
-        <div className="w-20 h-20 backdrop-blur-lg" style={{ transform: 'rotateX(45deg) rotateY(45deg)', transformStyle: 'preserve-3d' }}>
-          <div className="absolute inset-0 bg-genz-cyan/10 border border-genz-cyan/30" style={{ transform: 'translateZ(10px)' }}></div>
-          <div className="absolute inset-0 bg-genz-cyan/10 border border-genz-cyan/30" style={{ transform: 'rotateY(90deg) translateZ(10px)' }}></div>
-          <div className="absolute inset-0 bg-genz-cyan/10 border border-genz-cyan/30" style={{ transform: 'rotateY(180deg) translateZ(10px)' }}></div>
-          <div className="absolute inset-0 bg-genz-cyan/10 border border-genz-cyan/30" style={{ transform: 'rotateY(-90deg) translateZ(10px)' }}></div>
-          <div className="absolute inset-0 bg-genz-cyan/10 border border-genz-cyan/30" style={{ transform: 'rotateX(90deg) translateZ(10px)' }}></div>
-          <div className="absolute inset-0 bg-genz-cyan/10 border border-genz-cyan/30" style={{ transform: 'rotateX(-90deg) translateZ(10px)' }}></div>
-        </div>
+      {/* Floating 3D Objects - simplified to CSS */}
+      <div className="absolute right-10 bottom-20 animate-float" style={{ animationDelay: '0.5s' }}>
+        <div className="w-20 h-20 bg-genz-cyan/10 backdrop-blur-lg border border-genz-cyan/30 rounded-md"></div>
       </div>
       
       <div className="container mx-auto px-4 z-10 py-12">
