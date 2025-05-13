@@ -1,6 +1,11 @@
+
+import { ArrowRight } from 'lucide-react';
 import MovieProjectCard from './MovieProjectCard';
+import { useNavigate } from 'react-router-dom';
 
 const ProjectsSection = () => {
+  const navigate = useNavigate();
+  
   const projects = [
     {
       title: "E-Commerce Platform",
@@ -58,6 +63,10 @@ const ProjectsSection = () => {
     }
   ];
 
+  const handleViewAllProjects = () => {
+    navigate('/projects');
+  };
+
   return (
     <section id="projects" className="py-20 md:py-32 relative">
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#051a20] via-[#062730] to-[#051a20] opacity-80"></div>
@@ -85,6 +94,19 @@ const ProjectsSection = () => {
           {projects.map((project, index) => (
             <MovieProjectCard key={index} {...project} />
           ))}
+        </div>
+
+        {/* View All Projects Button */}
+        <div className="mt-16 text-center">
+          <button 
+            onClick={handleViewAllProjects}
+            className="group bg-glass px-8 py-3 rounded-full border border-genz-cyan/30 hover:border-genz-cyan text-white hover:text-genz-cyan transition-colors duration-300"
+          >
+            <span className="flex items-center gap-2">
+              View All Projects
+              <ArrowRight className="transform transition-transform duration-300 group-hover:translate-x-1" size={18} />
+            </span>
+          </button>
         </div>
       </div>
 

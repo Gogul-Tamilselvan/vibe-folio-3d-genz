@@ -188,7 +188,7 @@ const ContactSection = () => {
                 />
               </div>
 
-              <Button type="submit" className="bg-genz-purple hover:bg-genz-purple/90 w-full md:w-auto">
+              <Button type="submit" className="bg-genz-orange hover:bg-genz-orange/90 w-full md:w-auto">
                 Send Message
                 <Send size={16} className="ml-2" />
               </Button>
