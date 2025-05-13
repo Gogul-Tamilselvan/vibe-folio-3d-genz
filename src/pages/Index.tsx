@@ -19,7 +19,7 @@ const Index = () => {
       
       <Navbar />
       
-      <main>
+      <main className="pt-0">
         <HeroSection />
         <AboutSection />
         <ProjectsSection />
