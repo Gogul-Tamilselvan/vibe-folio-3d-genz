@@ -4,7 +4,6 @@ import {
   getAnalytics, 
   logEvent, 
   isSupported, 
-  getUserId,
   setUserId
 } from "firebase/analytics";
 import { 
@@ -65,12 +64,21 @@ export const useAnalytics = () => {
             page_title: document.title
           });
           
+          // Generate a simple anonymous ID if needed
+          const anonymousId = localStorage.getItem('anonymous_user_id') || 
+                             `anon_${Math.random().toString(36).substring(2, 15)}`;
+          
+          // Store ID in localStorage if it's new
+          if (!localStorage.getItem('anonymous_user_id')) {
+            localStorage.setItem('anonymous_user_id', anonymousId);
+          }
+          
           // Store page view in Firestore for dashboard
           await addDoc(collection(db, "pageViews"), {
             path,
             timestamp: serverTimestamp(),
             userAgent: navigator.userAgent,
-            userId: await getUserId(analytics) || 'anonymous',
+            userId: anonymousId,
             referrer: document.referrer || 'direct'
           });
         }
