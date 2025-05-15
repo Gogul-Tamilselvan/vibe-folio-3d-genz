@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { ChartContainer } from "@/components/ui/chart";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { AnalyticsData } from "@/hooks/useAnalytics";
 
@@ -60,8 +60,31 @@ export function PageViewsChart({ data }: PageViewsChartProps) {
                 interval={0}
               />
               <YAxis />
-              <ChartTooltip
-                content={<ChartTooltipContent labelKey="name" nameKey="dataKey" />}
+              <Tooltip
+                content={({ active, payload, label }) => {
+                  if (active && payload && payload.length) {
+                    return (
+                      <div className="rounded-lg border bg-background p-2 shadow-md">
+                        <div className="grid gap-0.5">
+                          <div className="text-xs font-medium">{label}</div>
+                          {payload.map((item, i) => {
+                            return (
+                              <div key={`item-${i}`} className="flex items-center gap-1 text-xs">
+                                <div
+                                  className="h-1.5 w-1.5 rounded-full"
+                                  style={{ backgroundColor: item.color }}
+                                />
+                                <span>Views: </span>
+                                <span className="font-medium">{item.value}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  }
+                  return null;
+                }}
               />
               <Bar dataKey="views" fill="var(--color-views)" name="views" />
             </BarChart>

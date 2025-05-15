@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { ChartContainer } from "@/components/ui/chart";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { AnalyticsData } from "@/hooks/useAnalytics";
 
@@ -40,8 +40,28 @@ export function DeviceBreakdown({ data }: DeviceBreakdownProps) {
         <ChartContainer config={chartConfig}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <ChartTooltip 
-                content={<ChartTooltipContent />}
+              <Tooltip 
+                content={({ active, payload }) => {
+                  if (active && payload && payload.length) {
+                    return (
+                      <div className="rounded-lg border bg-background p-2 shadow-md">
+                        <div className="grid gap-0.5">
+                          {payload.map((item, i) => (
+                            <div key={`item-${i}`} className="flex items-center gap-1 text-xs">
+                              <div
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ backgroundColor: item.color }}
+                              />
+                              <span>{item.name}: </span>
+                              <span className="font-medium">{item.value}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  }
+                  return null;
+                }}
               />
               <Pie
                 data={deviceData}
