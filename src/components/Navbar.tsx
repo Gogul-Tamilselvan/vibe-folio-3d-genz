@@ -1,10 +1,13 @@
+
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, LogIn } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '@/hooks/useAuth';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,14 +46,21 @@ const Navbar = () => {
             <a href="#about" className="text-white hover:text-genz-purple transition-colors">About</a>
             <a href="#projects" className="text-white hover:text-genz-purple transition-colors">Projects</a>
             <a href="#contact" className="text-white hover:text-genz-purple transition-colors">Contact</a>
-            <li>
+            {user ? (
               <Link
                 to="/dashboard"
-                className="text-gray-800 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium"
+                className="text-white hover:text-genz-purple transition-colors"
               >
                 Dashboard
               </Link>
-            </li>
+            ) : (
+              <Link
+                to="/login"
+                className="text-white hover:text-genz-purple transition-colors flex items-center"
+              >
+                <LogIn className="h-4 w-4 mr-1" /> Admin
+              </Link>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -96,6 +106,23 @@ const Navbar = () => {
             >
               Contact
             </a>
+            {user ? (
+              <Link
+                to="/dashboard"
+                className="text-white hover:text-genz-purple transition-colors py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Dashboard
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                className="text-white hover:text-genz-purple transition-colors py-2 flex items-center"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <LogIn className="h-4 w-4 mr-1" /> Admin
+              </Link>
+            )}
           </div>
         </div>
       )}
