@@ -27,7 +27,7 @@ type Project = {
 };
 
 export default function Dashboard() {
-  const { analyticsData, loading, error } = useAnalytics();
+  const { analyticsData, loading: analyticsLoading, error: analyticsError } = useAnalytics();
   const { user, signOut } = useAuth();
   const [projects, setProjects] = useState<Project[]>([]);
   const [newProject, setNewProject] = useState({
@@ -40,6 +40,7 @@ export default function Dashboard() {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [projectsError, setProjectsError] = useState<string | null>(null);
 
   // Fetch projects on component mount
   useEffect(() => {
@@ -58,9 +59,11 @@ export default function Dashboard() {
       })) as Project[];
       
       setProjects(projectsList);
+      setProjectsError(null);
     } catch (error) {
       console.error("Error fetching projects:", error);
-      toast.error("Failed to load projects");
+      setProjectsError("Failed to load projects. You may not have permission to access the projects collection.");
+      setProjects([]); // Set empty array on error
     } finally {
       setIsLoading(false);
     }
@@ -95,7 +98,7 @@ export default function Dashboard() {
       fetchProjects();
     } catch (error) {
       console.error("Error adding project:", error);
-      toast.error("Failed to add project");
+      toast.error("Failed to add project. Check your Firestore permissions.");
     } finally {
       setIsLoading(false);
     }
@@ -110,7 +113,7 @@ export default function Dashboard() {
         fetchProjects();
       } catch (error) {
         console.error("Error deleting project:", error);
-        toast.error("Failed to delete project");
+        toast.error("Failed to delete project. Check your Firestore permissions.");
       } finally {
         setIsLoading(false);
       }
@@ -144,19 +147,19 @@ export default function Dashboard() {
           </TabsList>
           
           <TabsContent value="analytics">
-            {loading && (
+            {analyticsLoading && (
               <div className="flex justify-center items-center h-96">
                 <div className="animate-pulse text-lg">Loading analytics data...</div>
               </div>
             )}
             
-            {error && (
-              <div className="bg-destructive/10 text-destructive p-4 rounded-md">
-                {error}. Please make sure Firebase is properly configured.
+            {analyticsError && (
+              <div className="bg-destructive/10 text-destructive p-4 rounded-md mb-4">
+                {analyticsError}
               </div>
             )}
             
-            {!loading && !error && (
+            {!analyticsLoading && (
               <>
                 <AnalyticsSummary data={analyticsData} />
                 
@@ -257,7 +260,13 @@ export default function Dashboard() {
               </div>
             )}
             
-            {!isLoading && projects.length === 0 && (
+            {projectsError && (
+              <div className="bg-destructive/10 text-destructive p-4 rounded-md mb-4">
+                {projectsError}
+              </div>
+            )}
+            
+            {!isLoading && !projectsError && projects.length === 0 && (
               <div className="text-center p-8 border border-dashed rounded-lg">
                 <p className="text-muted-foreground">No projects found. Add your first project!</p>
               </div>
@@ -296,6 +305,24 @@ export default function Dashboard() {
                 </div>
               </div>
             )}
+
+            <div className="mt-8 p-4 bg-secondary/30 rounded-md">
+              <h3 className="font-medium mb-2">Firebase Setup Tip</h3>
+              <p className="text-sm text-muted-foreground">
+                If you're seeing permission errors, make sure to set up Firestore rules properly in your Firebase console. 
+                For a simple admin-only setup, you can use rules like:
+              </p>
+              <pre className="mt-2 p-3 bg-background rounded text-xs overflow-x-auto">
+                {`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == '<your-admin-uid>';
+    }
+  }
+}`}
+              </pre>
+            </div>
           </TabsContent>
         </Tabs>
       </div>

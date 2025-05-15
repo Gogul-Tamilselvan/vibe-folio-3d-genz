@@ -39,13 +39,38 @@ export type AnalyticsData = {
   };
 };
 
+// Fallback data when Firebase access fails
+const mockAnalyticsData: AnalyticsData = {
+  pageViews: {
+    total: 250,
+    byPage: {
+      "/": 120,
+      "/projects": 80,
+      "/contact": 50
+    }
+  },
+  visitors: {
+    total: 150,
+    newUsers: 100,
+    returningUsers: 50
+  },
+  timeOnSite: {
+    average: 90,
+    byPage: {
+      "/": 120,
+      "/projects": 90,
+      "/contact": 45
+    }
+  },
+  deviceInfo: {
+    desktop: 90,
+    mobile: 50,
+    tablet: 10
+  }
+};
+
 export const useAnalytics = () => {
-  const [analyticsData, setAnalyticsData] = useState<AnalyticsData>({
-    pageViews: { total: 0, byPage: {} },
-    visitors: { total: 0, newUsers: 0, returningUsers: 0 },
-    timeOnSite: { average: 0, byPage: {} },
-    deviceInfo: { desktop: 0, mobile: 0, tablet: 0 }
-  });
+  const [analyticsData, setAnalyticsData] = useState<AnalyticsData>(mockAnalyticsData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -73,14 +98,19 @@ export const useAnalytics = () => {
             localStorage.setItem('anonymous_user_id', anonymousId);
           }
           
-          // Store page view in Firestore for dashboard
-          await addDoc(collection(db, "pageViews"), {
-            path,
-            timestamp: serverTimestamp(),
-            userAgent: navigator.userAgent,
-            userId: anonymousId,
-            referrer: document.referrer || 'direct'
-          });
+          try {
+            // Store page view in Firestore for dashboard
+            await addDoc(collection(db, "pageViews"), {
+              path,
+              timestamp: serverTimestamp(),
+              userAgent: navigator.userAgent,
+              userId: anonymousId,
+              referrer: document.referrer || 'direct'
+            });
+          } catch (err) {
+            console.error("Error adding page view to Firestore:", err);
+            // Continue with analytics even if Firestore fails
+          }
         }
       } catch (err) {
         console.error("Error tracking page view:", err);
@@ -152,7 +182,9 @@ export const useAnalytics = () => {
         setLoading(false);
       } catch (err) {
         console.error("Error fetching analytics data:", err);
-        setError("Failed to load analytics data");
+        setError("Failed to load analytics data. Using demo data instead.");
+        // Use mock data on error
+        setAnalyticsData(mockAnalyticsData);
         setLoading(false);
       }
     };
