@@ -1,6 +1,6 @@
-
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,6 +43,14 @@ const Navbar = () => {
             <a href="#about" className="text-white hover:text-genz-purple transition-colors">About</a>
             <a href="#projects" className="text-white hover:text-genz-purple transition-colors">Projects</a>
             <a href="#contact" className="text-white hover:text-genz-purple transition-colors">Contact</a>
+            <li>
+              <Link
+                to="/dashboard"
+                className="text-gray-800 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium"
+              >
+                Dashboard
+              </Link>
+            </li>
           </div>
 
           {/* Mobile Menu Button */}

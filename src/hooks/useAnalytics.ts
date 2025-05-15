@@ -1,0 +1,156 @@
+
+import { useEffect, useState } from "react";
+import { 
+  getAnalytics, 
+  logEvent, 
+  isSupported, 
+  getUserId,
+  setUserId
+} from "firebase/analytics";
+import { 
+  collection, 
+  getDocs, 
+  query, 
+  where, 
+  orderBy, 
+  limit, 
+  addDoc, 
+  serverTimestamp 
+} from "firebase/firestore";
+import { db } from "@/lib/firebase";
+
+export type AnalyticsData = {
+  pageViews: {
+    total: number;
+    byPage: Record<string, number>;
+  };
+  visitors: {
+    total: number;
+    newUsers: number;
+    returningUsers: number;
+  };
+  timeOnSite: {
+    average: number;
+    byPage: Record<string, number>;
+  };
+  deviceInfo: {
+    desktop: number;
+    mobile: number;
+    tablet: number;
+  };
+};
+
+export const useAnalytics = () => {
+  const [analyticsData, setAnalyticsData] = useState<AnalyticsData>({
+    pageViews: { total: 0, byPage: {} },
+    visitors: { total: 0, newUsers: 0, returningUsers: 0 },
+    timeOnSite: { average: 0, byPage: {} },
+    deviceInfo: { desktop: 0, mobile: 0, tablet: 0 }
+  });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Track page view
+  useEffect(() => {
+    const trackPageView = async () => {
+      try {
+        const analyticsSupported = await isSupported();
+        if (analyticsSupported) {
+          const analytics = getAnalytics();
+          const path = window.location.pathname;
+          
+          // Log page view in Analytics
+          logEvent(analytics, 'page_view', {
+            page_path: path,
+            page_title: document.title
+          });
+          
+          // Store page view in Firestore for dashboard
+          await addDoc(collection(db, "pageViews"), {
+            path,
+            timestamp: serverTimestamp(),
+            userAgent: navigator.userAgent,
+            userId: await getUserId(analytics) || 'anonymous',
+            referrer: document.referrer || 'direct'
+          });
+        }
+      } catch (err) {
+        console.error("Error tracking page view:", err);
+      }
+    };
+    
+    trackPageView();
+  }, []);
+
+  // Fetch analytics data
+  useEffect(() => {
+    const fetchAnalyticsData = async () => {
+      setLoading(true);
+      try {
+        // Get page views
+        const pageViewsSnapshot = await getDocs(collection(db, "pageViews"));
+        const pageViews = pageViewsSnapshot.docs.map(doc => doc.data());
+        
+        // Process data for the dashboard
+        const byPage: Record<string, number> = {};
+        
+        pageViews.forEach(view => {
+          const path = view.path || "/";
+          byPage[path] = (byPage[path] || 0) + 1;
+        });
+        
+        // Get unique visitors
+        const uniqueUserIds = new Set(pageViews.map(view => view.userId));
+        
+        // Get device info
+        const deviceCounts = {
+          desktop: 0,
+          mobile: 0,
+          tablet: 0
+        };
+        
+        pageViews.forEach(view => {
+          const userAgent = view.userAgent || "";
+          if (/Mobi|Android/i.test(userAgent)) {
+            deviceCounts.mobile++;
+          } else if (/iPad|Tablet/i.test(userAgent)) {
+            deviceCounts.tablet++;
+          } else {
+            deviceCounts.desktop++;
+          }
+        });
+        
+        // Update state with processed data
+        setAnalyticsData({
+          pageViews: {
+            total: pageViews.length,
+            byPage
+          },
+          visitors: {
+            total: uniqueUserIds.size,
+            newUsers: Math.floor(uniqueUserIds.size * 0.7), // Simulated for now
+            returningUsers: Math.floor(uniqueUserIds.size * 0.3) // Simulated for now
+          },
+          timeOnSite: {
+            average: 120, // Simulated average in seconds
+            byPage: Object.keys(byPage).reduce((acc, page) => {
+              acc[page] = Math.floor(Math.random() * 300); // Simulated for now
+              return acc;
+            }, {} as Record<string, number>)
+          },
+          deviceInfo: deviceCounts
+        });
+
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching analytics data:", err);
+        setError("Failed to load analytics data");
+        setLoading(false);
+      }
+    };
+    
+    fetchAnalyticsData();
+  }, []);
+
+  return { analyticsData, loading, error };
+};
