@@ -29,8 +29,8 @@ export function useAuth() {
   }, []);
 
   const login = async (email: string, password: string) => {
-    setLoading(true);
     try {
+      setLoading(true);
       await signInWithEmailAndPassword(auth, email, password);
       toast({
         title: "Login successful",
@@ -50,6 +50,7 @@ export function useAuth() {
 
   const signOut = async () => {
     try {
+      setLoading(true);
       await firebaseSignOut(auth);
       toast({
         title: "Logged out",
@@ -61,6 +62,8 @@ export function useAuth() {
         description: error instanceof Error ? error.message : "Something went wrong",
         variant: "destructive",
       });
+    } finally {
+      setLoading(false);
     }
   };
 

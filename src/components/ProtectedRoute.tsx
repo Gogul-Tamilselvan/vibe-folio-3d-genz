@@ -1,6 +1,6 @@
 
 import { useEffect } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 
@@ -11,20 +11,8 @@ type ProtectedRouteProps = {
 const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   const { user, loading } = useAuth();
   const { toast } = useToast();
-  const navigate = useNavigate();
   
-  useEffect(() => {
-    // Only redirect if we're sure the user is not authenticated
-    if (!loading && !user) {
-      toast({
-        title: "Authentication required",
-        description: "Please log in to access this page",
-        variant: "destructive",
-      });
-      navigate('/login');
-    }
-  }, [user, loading, navigate, toast]);
-  
+  // Show loading state while checking authentication
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -33,10 +21,19 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     );
   }
   
+  // Redirect to login if not authenticated
   if (!user) {
+    // Only show toast when we actually know there's no user (not during initial load)
+    toast({
+      title: "Authentication required",
+      description: "Please log in to access this page",
+      variant: "destructive",
+    });
+    
     return <Navigate to="/login" replace />;
   }
   
+  // User is authenticated, render children
   return <>{children}</>;
 };
 
