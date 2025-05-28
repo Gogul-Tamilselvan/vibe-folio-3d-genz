@@ -12,95 +12,17 @@ const Projects = () => {
 
   const allProjects = [
     {
-      title: "E-Commerce Platform",
-      description: "A fully responsive e-commerce platform with cart functionality, user authentication, and payment processing.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["React", "TypeScript", "Stripe", "Tailwind"],
-      link: "#",
-      rating: 4.8,
-      year: 2023,
-      category: "Web Design"
-    },
-    {
-      title: "3D Product Configurator",
-      description: "An interactive 3D product configurator that allows users to customize products in real-time.",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["Three.js", "React", "WebGL", "GSAP"],
-      link: "#",
-      rating: 4.9,
-      year: 2023,
-      category: "3D"
-    },
-    {
-      title: "Portfolio for Photographer",
-      description: "A minimalist portfolio website for a professional photographer with gallery and booking features.",
-      image: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["Next.js", "Animation", "CMS", "Framer Motion"],
-      link: "#",
-      rating: 4.7,
-      year: 2022,
-      category: "Web Design"
-    },
-    {
-      title: "Music Streaming App",
-      description: "A modern music streaming application with playlist creation, song recommendations, and social features.",
-      image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["React", "Node.js", "MongoDB", "Web Audio API"],
-      link: "#",
-      rating: 4.6,
-      year: 2022,
-      category: "Mobile App"
-    },
-    {
-      title: "Dashboard UI",
-      description: "A comprehensive admin dashboard with analytics, user management, and customizable widgets.",
-      image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["Vue", "TypeScript", "D3.js", "Firebase"],
-      link: "#",
-      rating: 4.5,
-      year: 2021,
-      category: "UI/UX"
-    },
-    {
-      title: "Travel Blog Platform",
-      description: "A blog platform focused on travel content with location tagging and interactive maps.",
-      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["React", "GraphQL", "Mapbox", "Contentful"],
-      link: "#",
-      rating: 4.7,
-      year: 2021,
-      category: "Web Design"
-    },
-    {
-      title: "Mobile Fitness App",
-      description: "A fitness app with workout tracking, nutrition planning, and progress visualization.",
-      image: "https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["React Native", "Firebase", "Redux", "Apple Health"],
-      link: "#",
-      rating: 4.8,
-      year: 2022,
-      category: "Mobile App"
-    },
-    {
-      title: "Brand Identity System",
-      description: "Complete brand identity system for a technology startup including logo, style guide, and marketing materials.",
-      image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["Branding", "Illustrator", "Photoshop", "Identity"],
-      link: "#",
-      rating: 4.9,
-      year: 2023,
-      category: "Branding"
-    },
-    {
-      title: "AR Shopping Experience",
-      description: "Augmented reality shopping experience allowing users to visualize products in their own space.",
-      image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["ARKit", "Unity", "3D Modeling", "UI Design"],
-      link: "#",
-      rating: 4.8,
-      year: 2023,
-      category: "3D"
-    },
+{
+  "title": "Aasia Consultancy Website",
+  "description": "Complete brand identity system for a travel agency including logo, style guide, and marketing materials.",
+  "image": "https://cdn.thewirecutter.com/wp-content/media/2024/10/BEST-WEBSITE-BUILDERS-2048px-4748-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp",
+  "tags": ["Branding", "React JS", "Web Design", "Identity", "Firebase"],
+  "link": "https://aasiaconsultancy.vercel.app",
+  "rating": 5.0,
+  "year": 2025,
+  "category": "Web Design"
+}
+
   ];
 
   const filteredProjects = activeCategory === 'All' 
