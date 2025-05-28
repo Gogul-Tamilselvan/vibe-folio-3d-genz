@@ -1,7 +1,6 @@
 
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import MovieProjectCard from '@/components/MovieProjectCard';
 import { Button } from '@/components/ui/button';
@@ -110,7 +109,7 @@ const Projects = () => {
 
   return (
     <div className="min-h-screen bg-[#051a20] text-white">
-      <Navbar />
+
       
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-4">
