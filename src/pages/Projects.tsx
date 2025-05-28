@@ -7,7 +7,7 @@ import MovieProjectCard from '@/components/MovieProjectCard';
 import { Button } from '@/components/ui/button';
 
 const Projects = () => {
-  const categories = ['All', 'Web Design', 'Mobile App', 'UI/UX', 'Branding', '3D'];
+  const categories = ['All', 'Web Design', 'UI/UX', 'Branding'];
   const [activeCategory, setActiveCategory] = useState('All');
 
   const allProjects = [
