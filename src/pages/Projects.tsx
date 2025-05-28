@@ -12,7 +12,7 @@ const Projects = () => {
 
   const allProjects = [
     {
-{
+
   "title": "Aasia Consultancy Website",
   "description": "Complete brand identity system for a travel agency including logo, style guide, and marketing materials.",
   "image": "https://cdn.thewirecutter.com/wp-content/media/2024/10/BEST-WEBSITE-BUILDERS-2048px-4748-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp",
