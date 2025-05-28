@@ -8,59 +8,86 @@ const ProjectsSection = () => {
   
   const projects = [
     {
-      title: "E-Commerce Platform",
-      description: "A fully responsive e-commerce platform with cart functionality, user authentication, and payment processing.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["React", "TypeScript", "Stripe", "Tailwind"],
-      link: "#",
-      rating: 4.8,
-      year: 2023
-    },
-    {
-      title: "3D Product Configurator",
-      description: "An interactive 3D product configurator that allows users to customize products in real-time.",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["Three.js", "React", "WebGL", "GSAP"],
-      link: "#",
-      rating: 4.9,
-      year: 2023
-    },
-    {
-      title: "Portfolio for Photographer",
-      description: "A minimalist portfolio website for a professional photographer with gallery and booking features.",
-      image: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["Next.js", "Animation", "CMS", "Framer Motion"],
-      link: "#",
-      rating: 4.7,
-      year: 2022
-    },
-    {
-      title: "Music Streaming App",
-      description: "A modern music streaming application with playlist creation, song recommendations, and social features.",
-      image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["React", "Node.js", "MongoDB", "Web Audio API"],
-      link: "#",
-      rating: 4.6,
-      year: 2022
-    },
-    {
-      title: "Dashboard UI",
-      description: "A comprehensive admin dashboard with analytics, user management, and customizable widgets.",
-      image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["Vue", "TypeScript", "D3.js", "Firebase"],
-      link: "#",
-      rating: 4.5,
-      year: 2021
-    },
-    {
-      title: "Travel Blog Platform",
-      description: "A blog platform focused on travel content with location tagging and interactive maps.",
-      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&h=500&q=80",
-      tags: ["React", "GraphQL", "Mapbox", "Contentful"],
-      link: "#",
-      rating: 4.7,
-      year: 2021
-    }
+    title: "Aasia Consultancy Website",
+    description: "A complete web solution for Aasia Consultancy, featuring a custom brand identity, modern web design, and seamless user experience.",
+    image: "https://cdn.thewirecutter.com/wp-content/media/2024/10/BEST-WEBSITE-BUILDERS-2048px-4748-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp",
+    tags: ["Branding", "React JS", "Web Design", "Identity", "Firebase"],
+    link: "https://aasiaconsultancy.vercel.app",
+    rating: 5.0,
+    year: 2025,
+    category: "Web Design"
+  },
+  {
+    title: "Aasia Consultancy Branding",
+    description: "Crafted the complete branding package for Aasia Consultancy, including logo design, visual identity, and marketing materials.",
+    image: "https://www.zilliondesigns.com/blog/wp-content/uploads/visual-identity.jpg",
+    tags: ["Branding", "Photoshop", "Illustrator"],
+    link: "",
+    rating: 4.5,
+    year: 2025,
+    category: "UI/UX"
+  },
+  {
+    title: "LinkBloom",
+    description: "A sleek Linktree-style platform to organize and share all your important links from a single, customizable page.",
+    image: "https://static.wixstatic.com/media/a77aa0_69f2fa8a2951424ca63d1c2cfc75a1cc~mv2.png/v1/fill/w_568,h_376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/a77aa0_69f2fa8a2951424ca63d1c2cfc75a1cc~mv2.png",
+    tags: ["Website", "React", "Firebase"],
+    link: "https://linkbloom1.vercel.app",
+    rating: 4.9,
+    year: 2025,
+    category: "Web Design"
+  },
+  {
+    title: "ResumeFlow",
+    description: "A user-friendly, free resume builder that helps job seekers design and generate professional resumes effortlessly.",
+    image: "https://content-management-files.canva.com/cdn-cgi/image/f=auto,q=70/9048613a-e8d0-4e3e-b689-ab4a7c223bb4/ai-resume-builder_promo-showcase_01_2x.png",
+    tags: ["Website", "React", "Next.js"],
+    link: "https://resumeflow.vercel.app",
+    rating: 4.6,
+    year: 2025,
+    category: "Web Design"
+  },
+  {
+    title: "Invoice Pilot",
+    description: "A streamlined invoice creation tool for small businesses and freelancers, built with modern web technologies.",
+    image: "https://www.visme.co/wp-content/uploads/2024/06/ai-invoice-row-4.jpg",
+    tags: ["Website", "React", "Firebase", "Next.js"],
+    link: "https://invoicepilot.vercel.app",
+    rating: 4.3,
+    year: 2025,
+    category: "Web Design"
+  },
+  {
+    title: "TripLedger",
+    description: "An intuitive expense management app tailored for agencies to track spending, generate reports, and stay organized.",
+    image: "https://www.wellybox.com/wp-content/uploads/2021/01/9-expense-manager-app-1024x682.jpg",
+    tags: ["Website", "React JS", "Firebase", "Next.js"],
+    link: "https://tripledger.vercel.app",
+    rating: 4.9,
+    year: 2025,
+    category: "Web Design"
+  },
+  {
+    title: "DigitalMoi",
+    description: "A digital platform celebrating and preserving Indian traditions through a beautifully crafted online experience.",
+    image: "https://i.ytimg.com/vi/rPNN6tiGI0U/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAlQgh1rOGyAxAAMqnmiRox60RgnQ",
+    tags: ["Web", "Firebase", "React"],
+    link: "https://digitalmoi.vercel.app",
+    rating: 5.0,
+    year: 2024,
+    category: "Web Design"
+  },
+  {
+    title: "Foofio",
+    description: "A modern food ordering website that connects users with local restaurants for easy online orders and deliveries.",
+    image: "https://cdn.dribbble.com/userupload/32139119/file/original-b859d5b0993647b67ee5de74bd298a8e.jpg?resize=800x0",
+    tags: ["Website", "JavaScript", "Firebase"],
+    link: "https://foodio.vercel.app",
+    rating: 3.5,
+    year: 2025,
+    category: "Web Design"
+  },
+  
   ];
 
   const handleViewAllProjects = () => {
